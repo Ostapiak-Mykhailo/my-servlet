@@ -1,41 +1,35 @@
 public class Calculator {
 
-    public double findResult(String option, String first, String second){
+    public double findResult(String option, String first, String second) {
+        int a = parse(first);
+        int b = parse(second);
 
-        return switch (option){
-            case "add" -> add(first, second);
-            case "subtract" -> subtract(first, second);
-            case "multiply" -> multiply(first, second);
-            case "divide" -> divide(first, second);
-            default -> throw new IllegalArgumentException("unknown operation " + option);
+        return switch (option) {
+            case "add" -> add(a, b);
+            case "subtract" -> subtract(a, b);
+            case "multiply" -> multiply(a, b);
+            case "divide" -> divide(a, b);
+            default -> throw new IllegalArgumentException("unknown operation: " + option);
         };
     }
 
-    private int add(String first, String second) {
-        int firstNumber = parse(first);
-        int secondNumber = parse(second);
-        return firstNumber + secondNumber;
+    private int add(int first, int second) {
+        return first + second;
     }
 
-    private int subtract(String first, String second) {
-        int firstNumber = parse(first);
-        int secondNumber = parse(second);
-        return firstNumber - secondNumber;
+    private int subtract(int first, int second) {
+        return first - second;
     }
 
-    private int multiply(String first, String second) {
-        int firstNumber = parse(first);
-        int secondNumber = parse(second);
-        return firstNumber * secondNumber;
+    private int multiply(int first, int second) {
+        return first * second;
     }
 
-    private double divide(String first, String second) {
-        int firstNumber = parse(first);
-        int secondNumber = parse(second);
-        return (double) firstNumber / secondNumber;
+    private double divide(int first, int second) {
+        return (double) first / second;
     }
 
-    private int parse(String string){
+    private int parse(String string) {
         try {
             return Integer.parseInt(string);
         } catch (NumberFormatException e) {
@@ -43,5 +37,4 @@ public class Calculator {
             return 0;
         }
     }
-
 }
